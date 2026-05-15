@@ -2,8 +2,7 @@ const crypto = require("node:crypto");
 const { getStore } = require("@netlify/blobs");
 
 const cookieName = "ucen_sd_session";
-const defaultTutorPassword = process.env.DEFAULT_TUTOR_PASSWORD || "Tutor.2026!";
-const defaultCafePassword = process.env.DEFAULT_CAFE_PASSWORD || "Cafe.2026!";
+const requiredEnv = ["ADMIN_EMAIL", "ADMIN_PASSWORD", "DEFAULT_TUTOR_PASSWORD", "CAFE_DIGITAL_EMAIL", "DEFAULT_CAFE_PASSWORD", "SESSION_SECRET"];
 
 function json(statusCode, body, headers = {}) {
   return {
@@ -26,6 +25,7 @@ async function getStateStore() {
 }
 
 async function readUsers() {
+  assertRequiredEnv();
   const store = await getUserStore();
   const saved = await store.get("users", { type: "json" });
   if (saved?.users?.length) return saved.users;
@@ -50,36 +50,39 @@ async function findUserById(id) {
 }
 
 function createDefaultUsers() {
+  assertRequiredEnv();
   const tutors = [
-    ["monserrat.vargas@ucentral.cl", "Monserrat Vargas"],
-    ["viviana.briceno@ucentral.cl", "Viviana Briceño"],
-    ["fernando.garcia@ucentral.cl", "Fernando García"],
-    ["denisse.bravo@ucentral.cl", "Denisse Bravo"],
-    ["denisse.rossel@ucentral.cl", "Denisse Rossel"],
+    [process.env.TUTOR_MONSERRAT_EMAIL, "Monserrat Vargas"],
+    [process.env.TUTOR_VIVIANA_EMAIL, "Viviana Briceño"],
+    [process.env.TUTOR_FERNANDO_EMAIL, "Fernando García"],
+    [process.env.TUTOR_DENISSE_BRAVO_EMAIL, "Denisse Bravo"],
+    [process.env.TUTOR_DENISSE_ROSSEL_EMAIL, "Denisse Rossel"],
   ];
 
   return [
     createUser({
       id: "admin-cristopher",
-      name: process.env.ADMIN_NAME || "Cristopher Calabrán",
-      email: process.env.ADMIN_EMAIL || "cristopher.calabran@ucentral.cl",
-      password: process.env.ADMIN_PASSWORD || "Cambiar.2026!",
+      name: process.env.ADMIN_NAME || "Administrador",
+      email: process.env.ADMIN_EMAIL,
+      password: process.env.ADMIN_PASSWORD,
       role: "admin",
     }),
-    ...tutors.map(([email, name]) =>
-      createUser({
-        id: `tutor-${slug(name)}`,
-        name,
-        email,
-        password: defaultTutorPassword,
-        role: "tutor",
-      }),
-    ),
+    ...tutors
+      .filter(([email]) => Boolean(email))
+      .map(([email, name]) =>
+        createUser({
+          id: `tutor-${slug(name)}`,
+          name,
+          email,
+          password: process.env.DEFAULT_TUTOR_PASSWORD,
+          role: "tutor",
+        }),
+      ),
     createUser({
       id: "cafe-digital",
       name: process.env.CAFE_DIGITAL_NAME || "Café Digital",
-      email: process.env.CAFE_DIGITAL_EMAIL || "cafe.digital@ucentral.cl",
-      password: defaultCafePassword,
+      email: process.env.CAFE_DIGITAL_EMAIL,
+      password: process.env.DEFAULT_CAFE_PASSWORD,
       role: "cafe_digital",
     }),
   ];
@@ -151,7 +154,7 @@ async function readUserFromEvent(event) {
 }
 
 function sign(payload) {
-  const secret = process.env.SESSION_SECRET || process.env.ADMIN_PASSWORD || "dev-secret-change-me";
+  const secret = process.env.SESSION_SECRET;
   return crypto.createHmac("sha256", secret).update(payload).digest("base64url");
 }
 
@@ -230,6 +233,13 @@ function slug(value) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+}
+
+function assertRequiredEnv() {
+  const missing = requiredEnv.filter((key) => !process.env[key]);
+  if (missing.length) {
+    throw new Error(`Faltan variables de entorno en Netlify: ${missing.join(", ")}`);
+  }
 }
 
 module.exports = {

@@ -29,17 +29,23 @@ Site configuration -> Environment variables
 Variables:
 
 ```env
-ADMIN_NAME=Cristopher Calabrán
-ADMIN_EMAIL=cristopher.calabran@ucentral.cl
-ADMIN_PASSWORD=CAMBIAR_CONTRASENA_SEGURA
+ADMIN_NAME=Nombre Administrador
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=contraseña_segura_definida_en_netlify
 
-DEFAULT_TUTOR_PASSWORD=CAMBIAR_CONTRASENA_TUTORES
-CAFE_DIGITAL_NAME=Café Digital
-CAFE_DIGITAL_EMAIL=cafe.digital@ucentral.cl
-DEFAULT_CAFE_PASSWORD=CAMBIAR_CONTRASENA_CAFE
+DEFAULT_TUTOR_PASSWORD=contraseña_temporal_tutores
+TUTOR_MONSERRAT_EMAIL=monserrat@example.com
+TUTOR_VIVIANA_EMAIL=viviana@example.com
+TUTOR_FERNANDO_EMAIL=fernando@example.com
+TUTOR_DENISSE_BRAVO_EMAIL=denisse.bravo@example.com
+TUTOR_DENISSE_ROSSEL_EMAIL=denisse.rossel@example.com
+
+CAFE_DIGITAL_NAME=Cafe Digital
+CAFE_DIGITAL_EMAIL=cafe@example.com
+DEFAULT_CAFE_PASSWORD=contraseña_temporal_cafe
 
 SESSION_DAYS=7
-SESSION_SECRET=CAMBIAR_POR_UN_SECRETO_LARGO
+SESSION_SECRET=texto_largo_aleatorio_definido_en_netlify
 COOKIE_SECURE=true
 ```
 
@@ -99,7 +105,7 @@ La exportación replica la estructura mensual/semanal del archivo de referencia:
 ## Seguridad
 
 - No subir `.env` a GitHub.
-- Cambiar `ADMIN_PASSWORD`, `VIEWER_PASSWORD` y `SESSION_SECRET` antes de usar.
+- Cambiar `ADMIN_PASSWORD`, `DEFAULT_TUTOR_PASSWORD`, `DEFAULT_CAFE_PASSWORD` y `SESSION_SECRET` antes de usar.
 - Usar siempre HTTPS. Netlify lo entrega por defecto.
 
 ## Limitación técnica
