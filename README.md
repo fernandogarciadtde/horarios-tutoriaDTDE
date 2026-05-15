@@ -1,0 +1,107 @@
+# Planificador Service Desk UCEN - Versión Netlify
+
+Versión autónoma para desplegar en Netlify con frontend estático, Netlify Functions y Netlify Blobs como almacenamiento compartido.
+
+## Qué permite
+
+- Login de administrador y consulta.
+- Cuentas persistentes con perfiles `admin`, `tutor` y `cafe_digital`.
+- Cambio de contraseña para cada usuario.
+- Reset de contraseña desde el perfil administrador.
+- Cristopher edita y todos los usuarios autenticados ven el mismo calendario.
+- Persistencia compartida en Netlify Blobs.
+- Exportación a Excel `.xls`.
+- Reglas de turnos, ausencias, feriados, bloqueos y validación visual.
+- Estado `salida anticipada sindicato`: toma las dos últimas horas de cualquier jornada y sigue contando dentro del total del turno/modalidad asignados.
+
+## Importante
+
+Esta versión no usa SQLite ni servidor propio. Está pensada para Netlify.
+
+## Variables de entorno en Netlify
+
+Configurar en:
+
+```text
+Site configuration -> Environment variables
+```
+
+Variables:
+
+```env
+ADMIN_NAME=Cristopher Calabrán
+ADMIN_EMAIL=cristopher.calabran@ucentral.cl
+ADMIN_PASSWORD=CAMBIAR_CONTRASENA_SEGURA
+
+DEFAULT_TUTOR_PASSWORD=CAMBIAR_CONTRASENA_TUTORES
+CAFE_DIGITAL_NAME=Café Digital
+CAFE_DIGITAL_EMAIL=cafe.digital@ucentral.cl
+DEFAULT_CAFE_PASSWORD=CAMBIAR_CONTRASENA_CAFE
+
+SESSION_DAYS=7
+SESSION_SECRET=CAMBIAR_POR_UN_SECRETO_LARGO
+COOKIE_SECURE=true
+```
+
+## Despliegue conectado a GitHub
+
+1. Subir esta carpeta como repositorio GitHub.
+2. En Netlify seleccionar **Add new site -> Import an existing project**.
+3. Conectar con GitHub.
+4. Build command: dejar vacío o usar:
+
+```bash
+npm install
+```
+
+5. Publish directory:
+
+```text
+.
+```
+
+6. Functions directory:
+
+```text
+netlify/functions
+```
+
+Netlify también lee estas rutas desde `netlify.toml`.
+
+## Despliegue manual
+
+También se puede arrastrar esta carpeta en Netlify, pero para usar funciones y dependencias es más confiable conectar el repositorio GitHub.
+
+## Usuarios
+
+- `admin`: puede editar, generar, bloquear, registrar ausencias y resetear.
+- `tutor`: Monserrat Vargas, Viviana Briceño, Fernando García, Denisse Bravo y Denisse Rossel. Pueden ver y exportar, sin editar.
+- `cafe_digital`: perfil de visita para ver y exportar, sin editar.
+
+Los usuarios iniciales se crean automáticamente en el primer uso. Cada usuario queda marcado con cambio de contraseña pendiente.
+
+## Bloqueo de días pasados
+
+Los días vencidos quedan bloqueados automáticamente después de las `23:59`. Si Cristopher recalcula a mitad de semana, el sistema conserva esos bloques y no los mueve.
+
+## Exportación Excel
+
+La exportación replica la estructura mensual/semanal del archivo de referencia:
+
+- Tabla superior de turnos.
+- Semana agrupada en columna lateral.
+- Encabezados grises.
+- Teletrabajo en morado.
+- Administrativo en celeste.
+- Sábado y feriados en gris.
+- Bordes negros.
+
+## Seguridad
+
+- No subir `.env` a GitHub.
+- Cambiar `ADMIN_PASSWORD`, `VIEWER_PASSWORD` y `SESSION_SECRET` antes de usar.
+- Usar siempre HTTPS. Netlify lo entrega por defecto.
+
+## Limitación técnica
+
+Netlify Blobs funciona como almacenamiento compartido simple. Para auditoría avanzada, historial de cambios o integración SSO institucional, conviene migrar luego a una base como Supabase/PostgreSQL o a un servidor institucional.
