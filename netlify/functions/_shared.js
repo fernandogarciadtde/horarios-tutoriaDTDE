@@ -245,6 +245,7 @@ function assertRequiredEnv() {
 module.exports = {
   clearCookie,
   createDefaultState,
+  createDefaultUsers,
   createToken,
   findUserByEmail,
   json,

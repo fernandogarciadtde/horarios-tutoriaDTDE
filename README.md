@@ -46,6 +46,7 @@ DEFAULT_CAFE_PASSWORD=contraseña_temporal_cafe
 
 SESSION_DAYS=7
 SESSION_SECRET=texto_largo_aleatorio_definido_en_netlify
+RECOVERY_TOKEN=token_temporal_para_reinicializar_usuarios
 COOKIE_SECURE=true
 ```
 
@@ -85,6 +86,16 @@ También se puede arrastrar esta carpeta en Netlify, pero para usar funciones y 
 - `cafe_digital`: perfil de visita para ver y exportar, sin editar.
 
 Los usuarios iniciales se crean automáticamente en el primer uso. Cada usuario queda marcado con cambio de contraseña pendiente.
+
+## Recuperar acceso
+
+Si las contraseñas no funcionan porque los usuarios se crearon antes de configurar las variables correctas, define `RECOVERY_TOKEN` en Netlify y visita:
+
+```text
+https://TU-SITIO.netlify.app/api/reset-users?token=VALOR_DE_RECOVERY_TOKEN
+```
+
+Luego ingresa con `ADMIN_EMAIL` y `ADMIN_PASSWORD`. Después de recuperar el acceso, cambia o elimina `RECOVERY_TOKEN` en Netlify.
 
 ## Bloqueo de días pasados
 
