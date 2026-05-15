@@ -2,6 +2,9 @@
   publish = "."
   functions = "netlify/functions"
 
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "ADMIN_NAME,ADMIN_EMAIL,CAFE_DIGITAL_NAME,CAFE_DIGITAL_EMAIL,TUTOR_MONSERRAT_EMAIL,TUTOR_VIVIANA_EMAIL,TUTOR_FERNANDO_EMAIL,TUTOR_DENISSE_BRAVO_EMAIL,TUTOR_DENISSE_ROSSEL_EMAIL"
+
 [[redirects]]
   from = "/api/login"
   to = "/.netlify/functions/login"
