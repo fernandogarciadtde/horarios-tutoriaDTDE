@@ -47,6 +47,8 @@ DEFAULT_CAFE_PASSWORD=contraseña_temporal_cafe
 SESSION_DAYS=7
 SESSION_SECRET=texto_largo_aleatorio_definido_en_netlify
 RECOVERY_TOKEN=token_temporal_para_reinicializar_usuarios
+NETLIFY_BLOBS_SITE_ID=project_id_de_netlify
+NETLIFY_BLOBS_TOKEN=personal_access_token_de_netlify
 COOKIE_SECURE=true
 ```
 
@@ -96,6 +98,27 @@ https://TU-SITIO.netlify.app/api/reset-users?token=VALOR_DE_RECOVERY_TOKEN
 ```
 
 Luego ingresa con `ADMIN_EMAIL` y `ADMIN_PASSWORD`. Después de recuperar el acceso, cambia o elimina `RECOVERY_TOKEN` en Netlify.
+
+## Configurar Netlify Blobs manualmente
+
+Si Netlify muestra `MissingBlobsEnvironmentError`, agrega estas variables:
+
+```text
+NETLIFY_BLOBS_SITE_ID
+NETLIFY_BLOBS_TOKEN
+```
+
+El `NETLIFY_BLOBS_SITE_ID` es el `Project ID` del sitio. Está en:
+
+```text
+Project configuration -> General -> Project information -> Project ID
+```
+
+El `NETLIFY_BLOBS_TOKEN` es un Personal Access Token de Netlify. Se crea en:
+
+```text
+User settings -> Applications -> Personal access tokens -> New access token
+```
 
 ## Bloqueo de días pasados
 

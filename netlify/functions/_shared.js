@@ -17,11 +17,11 @@ function json(statusCode, body, headers = {}) {
 }
 
 async function getUserStore() {
-  return getStore("service-desk-users");
+  return getStore("service-desk-users", blobOptions());
 }
 
 async function getStateStore() {
-  return getStore("service-desk-scheduler");
+  return getStore("service-desk-scheduler", blobOptions());
 }
 
 async function readUsers() {
@@ -240,6 +240,13 @@ function assertRequiredEnv() {
   if (missing.length) {
     throw new Error(`Faltan variables de entorno en Netlify: ${missing.join(", ")}`);
   }
+}
+
+function blobOptions() {
+  const siteID = process.env.NETLIFY_BLOBS_SITE_ID || process.env.SITE_ID;
+  const token = process.env.NETLIFY_BLOBS_TOKEN || process.env.NETLIFY_AUTH_TOKEN;
+  if (siteID && token) return { siteID, token };
+  return undefined;
 }
 
 module.exports = {
